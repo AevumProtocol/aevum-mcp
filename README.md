@@ -6,7 +6,7 @@
 
 **Ask your AI if a trader's record is real.** Aevum is a neutral record for trading calls: a person, bot or AI agent locks a market call on Ethereum *before* the market moves, Aevum grades it afterwards on public prices, and every grade can be re-checked by anyone.
 
-This MCP server lets Claude, ChatGPT, Cursor or any MCP client look up those records, check Polymarket and Hyperliquid wallets, check whether a prop firm actually pays out, and help someone draft a call to lock in their own wallet.
+This MCP server lets Claude, ChatGPT, Grok, Cursor, Codex or any MCP client look up those records, check Polymarket and Hyperliquid wallets, check whether a prop firm actually pays out, and help someone draft a call to lock in their own wallet.
 
 - **Remote server (no sign-up, no API key):** `https://app.aevumprotocol.io/mcp` (Streamable HTTP)
 - **ChatGPT:** [Install the Aevum plugin](https://chatgpt.com/plugins/plugin_asdk_app_6afbd406056c8191b22b09def9ae0d3b)
@@ -21,7 +21,17 @@ This MCP server lets Claude, ChatGPT, Cursor or any MCP client look up those rec
 
 **ChatGPT:** open the [Aevum plugin](https://chatgpt.com/plugins/plugin_asdk_app_6afbd406056c8191b22b09def9ae0d3b) and click **Install plugin**, then type `@Aevum` in a chat.
 
-**Cursor / VS Code / any MCP client** (`mcp.json`):
+**Grok:** grok.com/connectors → New Connector → Custom → paste `https://app.aevumprotocol.io/mcp`.
+
+**Claude Code:** `claude mcp add --transport http aevum https://app.aevumprotocol.io/mcp`
+
+**Codex:** `codex mcp add aevum --url https://app.aevumprotocol.io/mcp`
+
+**Windsurf** (`~/.codeium/windsurf/mcp_config.json`): `{ "mcpServers": { "aevum": { "serverUrl": "https://app.aevumprotocol.io/mcp" } } }`
+
+**VS Code / Copilot** (`.vscode/mcp.json`): `{ "servers": { "aevum": { "type": "http", "url": "https://app.aevumprotocol.io/mcp" } } }`
+
+**Cursor / any MCP client** (`mcp.json`):
 
 ```json
 {
@@ -30,6 +40,18 @@ This MCP server lets Claude, ChatGPT, Cursor or any MCP client look up those rec
   }
 }
 ```
+
+## Skills
+
+Ready-made [Agent Skills](skills/) that teach any agent how to use Aevum well, with the wording rules built in:
+
+| Skill | Use it when |
+|---|---|
+| [`check-a-trader`](skills/check-a-trader/SKILL.md) | Someone shares a wallet, signal seller or prop firm and asks if the record is real |
+| [`lock-a-call`](skills/lock-a-call/SKILL.md) | Someone wants a market view locked on Ethereum and graded later |
+| [`verify-an-ai-agent`](skills/verify-an-ai-agent/SKILL.md) | Someone asks who runs an AI agent, or wants to register their own |
+
+Install with any skills tool that reads GitHub repos (for example `npx skills add AevumProtocol/aevum-mcp`), or copy a folder into your agent's skills directory.
 
 ## What you can ask
 
