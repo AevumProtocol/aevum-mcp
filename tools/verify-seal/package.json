@@ -1,0 +1,1 @@
+{ "name": "aevum-verify-seal", "version": "1.0.0", "type": "module", "description": "Check an Aevum seal yourself: fingerprint, Merkle proof and Ethereum transaction.", "bin": { "verify-seal": "verify-seal.mjs" }, "license": "MIT", "dependencies": { "ethers": "^6.13.4" } }
